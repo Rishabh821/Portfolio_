@@ -83,10 +83,11 @@ const Navbar = () => {
             ))}
             <div className="ml-4 pl-4 border-l border-white/10">
               <a
-                href="#contact"
+                href="/resume.pdf"
+                download
                 className="px-6 py-2.5 bg-white text-black rounded-full text-sm font-bold hover:bg-primary hover:text-white transition-all duration-300"
               >
-                Let's Talk
+                Resume
               </a>
             </div>
           </div>
@@ -134,12 +135,13 @@ const Navbar = () => {
                 </motion.a>
               ))}
               <motion.a
-                href="#contact"
+                href="/resume.pdf"
+                download
                 variants={itemVariants}
                 onClick={toggleMenu}
                 className="mt-4 px-10 py-4 bg-primary text-black rounded-2xl text-xl font-bold"
               >
-                Let's Talk
+                Resume
               </motion.a>
             </motion.div>
           </motion.div>

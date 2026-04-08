@@ -60,8 +60,22 @@ const ProjectCard = memo(({ project }) => {
             </div>
 
             <div className="flex gap-4 pt-4">
-              <button className="px-8 py-3 bg-white text-black rounded-xl font-bold text-xs tracking-widest uppercase hover:bg-primary transition-all">Live Demo</button>
-              <button className="px-8 py-3 border border-white/10 text-white rounded-xl font-bold text-xs tracking-widest uppercase hover:bg-white/5 transition-all">View Source</button>
+              <a 
+                href={project.links.demo} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="px-8 py-3 bg-white text-black rounded-xl font-bold text-xs tracking-widest uppercase hover:bg-primary transition-all text-center"
+              >
+                Live Demo
+              </a>
+              <a 
+                href={project.links.source} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="px-8 py-3 border border-white/10 text-white rounded-xl font-bold text-xs tracking-widest uppercase hover:bg-white/5 transition-all text-center"
+              >
+                View Source
+              </a>
             </div>
           </div>
 
@@ -136,6 +150,8 @@ const ProjectCard = memo(({ project }) => {
         </div>
         <a 
           href={project.links.source}
+          target="_blank"
+          rel="noopener noreferrer"
           className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all"
         >
           <span className="material-symbols-outlined text-lg">code</span>
