@@ -7,13 +7,34 @@ const Contact = () => {
     email: '',
     message: ''
   });
+  const [status, setStatus] = useState('idle'); // idle, loading, success, error
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Logic for form submission could be added here (e.g., EmailJS)
-    console.log('Form submitted:', formData);
-    alert('Request Initialized. We will contact you soon!');
-    setFormData({ name: '', email: '', message: '' });
+    setStatus('loading');
+    
+    try {
+      const response = await fetch("https://formspree.io/f/xbdpbwkr", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(formData)
+      });
+      
+      if (response.ok) {
+        setStatus('success');
+        setFormData({ name: '', email: '', message: '' });
+        setTimeout(() => setStatus('idle'), 5000);
+      } else {
+        setStatus('error');
+        setTimeout(() => setStatus('idle'), 5000);
+      }
+    } catch (error) {
+      setStatus('error');
+      setTimeout(() => setStatus('idle'), 5000);
+    }
   };
 
   const handleChange = (e) => {
@@ -125,12 +146,35 @@ const Contact = () => {
             </div>
             
             <motion.button 
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full py-6 bg-white text-black rounded-2xl font-bold text-sm tracking-[0.2em] uppercase hover:bg-primary hover:text-white transition-all shadow-xl shadow-black/20" 
+              whileHover={{ scale: status === 'idle' ? 1.02 : 1 }}
+              whileTap={{ scale: status === 'idle' ? 0.98 : 1 }}
+              disabled={status === 'loading'}
+              className={`w-full py-6 rounded-2xl font-bold text-sm tracking-[0.2em] uppercase transition-all shadow-xl shadow-black/20 flex items-center justify-center gap-3 ${
+                status === 'success' ? 'bg-green-500 text-white' : 
+                status === 'error' ? 'bg-red-500 text-white' : 
+                'bg-white text-black hover:bg-primary hover:text-white'
+              } ${status === 'loading' ? 'opacity-70 cursor-wait' : ''}`} 
               type="submit"
             >
-              Initialize Request
+              {status === 'idle' && "Initialize Request"}
+              {status === 'loading' && (
+                <>
+                  <span className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                  Processing...
+                </>
+              )}
+              {status === 'success' && (
+                <>
+                  <span className="material-symbols-outlined">check_circle</span>
+                  Request Transmitted
+                </>
+              )}
+              {status === 'error' && (
+                <>
+                  <span className="material-symbols-outlined">error</span>
+                  Transmission Failed
+                </>
+              )}
             </motion.button>
           </form>
         </div>

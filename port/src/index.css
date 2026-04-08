@@ -19,6 +19,8 @@
 }
 
 :root {
+  scroll-behavior: smooth;
+
   /* CSS Variable Mapping */
   --background: #000000;
   --surface: #121212;
