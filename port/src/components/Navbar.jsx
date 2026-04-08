@@ -50,17 +50,16 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-[100] transition-all duration-500 ${
-        isScrolled 
-          ? 'py-4 bg-black/80 backdrop-blur-xl border-b border-white/5' 
-          : 'py-8 bg-transparent'
-      }`}
+      className={`fixed top-0 left-0 w-full z-[100] transition-all duration-500 ${isScrolled
+        ? 'py-4 bg-black/80 backdrop-blur-xl border-b border-white/5'
+        : 'py-8 bg-transparent'
+        }`}
     >
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
         <div className="flex justify-between items-center">
           {/* Logo */}
-          <motion.a 
-            href="#home" 
+          <motion.a
+            href="#home"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="text-2xl font-headline font-bold text-white tracking-tighter group flex items-center gap-2"
@@ -135,8 +134,8 @@ const Navbar = () => {
                 </motion.a>
               ))}
               <motion.a
-                href="/resume.pdf"
-                download
+                href="./resume.pdf"
+                download="rishabh_singh"
                 variants={itemVariants}
                 onClick={toggleMenu}
                 className="mt-4 px-10 py-4 bg-primary text-black rounded-2xl text-xl font-bold"
