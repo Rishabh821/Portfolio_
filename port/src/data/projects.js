@@ -14,8 +14,8 @@ export const projects = [
       "Instant delay notifications"
     ],
     links: {
-      demo: "#",
-      source: "#"
+      demo: "https://bus-tracking-management-system.vercel.app",
+      source: "https://github.com/Rishabh821/Bus_Tracking__Management_System.git"
     }
   },
   {
@@ -28,7 +28,7 @@ export const projects = [
     tags: ["React", "Firebase", "Stripe API"],
     accentColor: "secondary",
     links: {
-      source: "#"
+      source: "https://amazon-clone-react-pi.vercel.app"
     }
   },
   {

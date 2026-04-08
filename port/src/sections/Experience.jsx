@@ -23,12 +23,12 @@ const Experience = () => {
 
       <div className="relative md:pl-20">
         <div className="absolute left-0 md:left-[39px] top-0 bottom-0 w-[2px] bg-white/5 hidden md:block origin-top">
-          <motion.div 
-            initial={{ scaleY: 0 }} 
-            whileInView={{ scaleY: 1 }} 
-            viewport={{ once: true }} 
-            transition={{ duration: 1.5 }} 
-            className="w-full h-full bg-gradient-to-b from-primary via-secondary to-transparent" 
+          <motion.div
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.5 }}
+            className="w-full h-full bg-gradient-to-b from-primary via-secondary to-transparent"
             style={{ willChange: 'transform' }}
           />
         </div>
@@ -41,18 +41,18 @@ const Experience = () => {
               </div>
 
               <motion.div whileHover={{ x: 10 }} className="premium-glass p-8 md:p-12 rounded-3xl flex flex-col md:flex-row gap-8 md:gap-12 items-start premium-card-hover border-white/5 relative z-10 transition-all duration-500 hover:bg-white/[0.02] overflow-hidden">
-                <div 
-                  className={`absolute left-0 top-0 w-[2px] h-full transition-transform duration-500 ease-out origin-top scale-y-0 group-hover:scale-y-100 ${exp.accent === 'primary' ? 'bg-primary shadow-[0_0_15px_#d2bbff]' : 'bg-secondary shadow-[0_0_15px_#adc6ff]'}`} 
+                <div
+                  className={`absolute left-0 top-0 w-[2px] h-full transition-transform duration-500 ease-out origin-top scale-y-0 group-hover:scale-y-100 ${exp.accent === 'primary' ? 'bg-primary shadow-[0_0_15px_#d2bbff]' : 'bg-secondary shadow-[0_0_15px_#adc6ff]'}`}
                   style={{ willChange: 'transform' }}
                 />
-                
+
                 <div className="relative shrink-0">
                   <motion.div animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.6, 0.3] }} transition={{ duration: 3, repeat: Infinity }} className={`absolute inset-0 blur-xl rounded-full ${exp.accent === 'primary' ? 'bg-primary/20' : 'bg-secondary/20'}`} />
                   <div className="w-16 h-16 rounded-2xl bg-black border border-white/10 flex items-center justify-center relative z-10">
                     <span className={`material-symbols-outlined text-3xl transition-transform group-hover:scale-110 ${exp.accent === 'primary' ? 'text-primary' : 'text-secondary'}`}>{exp.icon}</span>
                   </div>
                 </div>
-                
+
                 <div className="flex-1">
                   <div className="flex flex-wrap justify-between items-baseline gap-4 mb-6">
                     <h3 className="text-2xl md:text-3xl font-bold font-headline text-white group-hover:text-primary transition-colors">

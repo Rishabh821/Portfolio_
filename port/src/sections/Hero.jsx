@@ -23,17 +23,17 @@ const Hero = () => {
           {/* Content Left */}
           <div className="space-y-10">
             <div className="space-y-6">
-              <motion.div 
+              <motion.div
                 {...fadeInUp(0.2)}
                 className="flex items-center gap-3"
               >
                 <div className="h-[1px] w-8 bg-primary/50" />
                 <span className="text-[10px] font-bold tracking-[0.4em] text-tertiary uppercase font-label">
-                  Engineering Portfolio 2024
+                  Engineering Portfolio 2026
                 </span>
               </motion.div>
 
-              <motion.h1 
+              <motion.h1
                 {...fadeInUp(0.4)}
                 className="text-6xl md:text-7xl lg:text-8xl font-bold font-headline tracking-tighter leading-[0.95] text-white"
               >
@@ -41,7 +41,7 @@ const Hero = () => {
               </motion.h1>
             </div>
 
-            <motion.div 
+            <motion.div
               {...fadeInUp(0.6)}
               className="space-y-6"
             >
@@ -53,11 +53,11 @@ const Hero = () => {
               </p>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               {...fadeInUp(0.8)}
               className="flex flex-wrap gap-6 items-center"
             >
-              <a 
+              <a
                 href="#projects"
                 className="relative group px-10 py-5 overflow-hidden rounded-xl bg-gradient-to-r from-primary-container to-secondary transition-all hover:shadow-[0_0_30px_-5px_rgba(124,58,237,0.5)]"
               >
@@ -66,7 +66,7 @@ const Hero = () => {
                   <span className="material-symbols-outlined text-lg">east</span>
                 </span>
               </a>
-              <a 
+              <a
                 href="#contact"
                 className="px-10 py-5 rounded-xl border border-white/10 hover:border-white/30 text-white font-bold text-sm tracking-widest uppercase transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.05)] bg-white/5"
               >
@@ -76,7 +76,7 @@ const Hero = () => {
           </div>
 
           {/* Featured Card Right */}
-          <motion.div 
+          <motion.div
             {...fadeInUp(1.0)}
             className="relative hidden lg:block gpu"
           >
